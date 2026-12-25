@@ -1,0 +1,36 @@
+@base = http://127.0.0.1:8099
+
+###
+# @name health
+# @assert status == 200
+# @assert time < 500
+# @assert json.status == "ok"
+GET {{base}}/health
+
+###
+# @name login
+# @capture token = json.token
+# @assert json.token exists
+# @assert status == 200
+POST {{base}}/login
+Content-Type: application/json
+
+{"user": "shenouda"}
+
+###
+# @name secure with the captured token
+# @assert status == 200
+# @assert json.secret == "you got in"
+GET {{base}}/secure
+Authorization: Bearer {{token}}
+
+###
+# @name items
+# @assert json.items length == 3
+# @assert header content-type contains json
+GET {{base}}/items
+
+###
+# @name a check that must fail
+# @assert status == 418
+GET {{base}}/health

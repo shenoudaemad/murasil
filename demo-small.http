@@ -1,0 +1,12 @@
+@base = http://127.0.0.1:8099
+
+###
+# @name health
+# @assert status == 200
+# @assert json.status == "ok"
+GET {{base}}/health
+
+###
+# @name items
+# @assert json.items length == 3
+GET {{base}}/items
